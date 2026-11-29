@@ -42,6 +42,7 @@ OC.L10N.register(
     "No search results" : "Geen zoekresultaten",
     "Finish" : "Afronden",
     "Snapshot Restore Wizard" : "Assistent Momentopname herstellen",
+    "No changes" : "Geen wijzigingen",
     "Delete folder" : "Map verwijderen",
     "Permissions" : "Rechten",
     "Read" : "Lezen",

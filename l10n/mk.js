@@ -34,6 +34,7 @@ OC.L10N.register(
     "Resources" : "Ресурси",
     "No search results" : "Нема резултати од пребарувањето",
     "Finish" : "Крај",
+    "An error occurred: {errorMessage}" : "Се случи грешка: {errorMessage}",
     "Delete folder" : "Избриши папка",
     "You are about to delete the folder \"{folderName}\". Are you sure you want to proceed?" : "Сакате да ја избришете папката \"{folderName}\". Дали сте сигурни?",
     "Permissions" : "Дозволи",
