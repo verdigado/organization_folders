@@ -48,6 +48,7 @@ OC.L10N.register(
     "Read" : "Lezen",
     "Write" : "Schrijven",
     "Share" : "Delen",
+    "An unknown error occurred." : "Er is een onbekende fout opgetreden.",
     "Unlimited" : "Ongelimiteerd"
 },
 "nplurals=2; plural=(n != 1);");

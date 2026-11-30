@@ -46,6 +46,7 @@
     "Read" : "Lezen",
     "Write" : "Schrijven",
     "Share" : "Delen",
+    "An unknown error occurred." : "Er is een onbekende fout opgetreden.",
     "Unlimited" : "Ongelimiteerd"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
