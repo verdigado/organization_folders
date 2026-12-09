@@ -64,7 +64,7 @@ class PrincipalFactory {
 		return new GroupPrincipal($this, $this->groupManager, $this->organizationProviderManager, $group->getGID(), false, $group);
 	}
 
-	public function buildFromOrganization(Organization $organization): OrganizationMemberPrincipal {
+	public function buildFromOrganization(OrganizationInterface $organization): OrganizationMemberPrincipal {
 		return new OrganizationMemberPrincipal(
 			$this,
 			$this->organizationProviderManager,
@@ -77,7 +77,7 @@ class PrincipalFactory {
 		);
 	}
 
-	public function buildFromOrganizationRole(OrganizationRole $role): OrganizationRolePrincipal {
+	public function buildFromOrganizationRole(OrganizationRoleInterface $role): OrganizationRolePrincipal {
 		return new OrganizationRolePrincipal($this, $this->groupManager, $this->organizationProviderManager, $role->getProviderId(), $role->getId(), $role);
 	}
 }
