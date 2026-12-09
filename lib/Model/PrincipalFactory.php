@@ -80,4 +80,60 @@ class PrincipalFactory {
 	public function buildFromOrganizationRole(OrganizationRoleInterface $role): OrganizationRolePrincipal {
 		return new OrganizationRolePrincipal($this, $this->groupManager, $this->organizationProviderManager, $role->getProviderId(), $role->getId(), $role);
 	}
+
+	/**
+	 * @param list<IUser> $users
+	 * @return list<UserPrincipal>
+	 */
+	public function buildFromIUsers(array $users): array {
+		$results = [];
+
+		foreach($users as $user) {
+			$results[] = $this->buildFromIUser($user);
+		}
+
+		return $results;
+	}
+
+	/**
+	 * @param list<IGroup> $groups
+	 * @return list<GroupPrincipal>
+	 */
+	public function buildFromIGroups(array $groups): array {
+		$results = [];
+
+		foreach($groups as $group) {
+			$results[] = $this->buildFromIGroup($group);
+		}
+
+		return $results;
+	}
+
+	/**
+	 * @param list<OrganizationInterface> $organizations
+	 * @return list<OrganizationMemberPrincipal>
+	 */
+	public function buildFromOrganizations(array $organizations): array {
+		$results = [];
+
+		foreach($organizations as $organization) {
+			$results[] = $this->buildFromOrganization($organization);
+		}
+
+		return $results;
+	}
+
+	/**
+	 * @param list<OrganizationRoleInterface> $roles
+	 * @return list<OrganizationRolePrincipal>
+	 */
+	public function buildFromOrganizationRoles(array $roles): array {
+		$results = [];
+
+		foreach($roles as $role) {
+			$results[] = $this->buildFromOrganizationRole($role);
+		}
+
+		return $results;
+	}
 }
