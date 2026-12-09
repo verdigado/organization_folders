@@ -10,7 +10,7 @@ class ResourceLinkShareLimitReached extends ApiError {
         public readonly int $limit,
     ) {
 		parent::__construct(
-			...$this->t("Resource \"%s\" (ID: %s) only supports up to %s link shares", [
+			...$this->t('Resource "%1$s" (ID: %2$s) only supports up to %3$s link shares', [
 				$resource->getName(),
 				$resource->getId(),
                 $limit,
