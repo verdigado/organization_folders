@@ -12,8 +12,8 @@ use OCA\OrganizationFolders\Model\UserPrincipal;
 
 abstract class AMemberService {
     /**
-	 * @param IUser|UserPrincipal object1
-	 * @param IUser|UserPrincipal object2
+	 * @param IUser|UserPrincipal $object1
+	 * @param IUser|UserPrincipal $object2
 	 */
 	protected function iUserUserPrincipalComparison($object1, $object2): int {
 		$value1 = method_exists($object1, "getUID") ? $object1?->getUID() : $object1?->getId();
@@ -34,8 +34,8 @@ abstract class AMemberService {
     }
 
     /**
-	 * @param IGroup|GroupPrincipal object1
-	 * @param IGroup|GroupPrincipal object2
+	 * @param IGroup|GroupPrincipal $object1
+	 * @param IGroup|GroupPrincipal $object2
 	 */
 	protected function iGroupGroupPrincipalComparison($object1, $object2): int {
 		$value1 = method_exists($object1, "getGID") ? $object1?->getGID() : $object1?->getId();

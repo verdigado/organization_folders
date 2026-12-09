@@ -14,6 +14,9 @@ use OCA\OrganizationFolders\Model\PrincipalFactory;
 use OCA\OrganizationFolders\Enum\OrganizationFolderMemberPermissionLevel;
 use OCA\OrganizationFolders\Model\PrincipalFilter;
 
+/**
+ * @template-extends QBMapper<OrganizationFolderMember>
+ */
 class OrganizationFolderMemberMapper extends QBMapper {
 	public const ORGANIZATIONFOLDER_MEMBERS_TABLE = "organizationfolders_members";
 
@@ -72,8 +75,7 @@ class OrganizationFolderMemberMapper extends QBMapper {
 	 * 	permissionLevel: ?OrganizationFolderMemberPermissionLevel[],
 	 * 	principal: ?PrincipalFilter[]
 	 * } $filters
-	 * @return array
-	 * @psalm-return OrganizationFolderMember[]
+	 * @return OrganizationFolderMember[]
 	 */
 	public function findAll(int $organizationFolderId, array $filters = []): array {
 		/* @var $qb IQueryBuilder */

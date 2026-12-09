@@ -32,7 +32,7 @@ class OrganizationProviderManager {
 	/**
 	 * @return bool
 	 */
-	public function hasOrganizationProvider($id): bool {
+	public function hasOrganizationProvider(string $id): bool {
 		return array_key_exists($id, $this->organizationProviders);
 	}
 
