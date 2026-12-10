@@ -24,6 +24,8 @@
     "Member" : "Medlem",
     "Admin" : "Administrer",
     "Settings" : "Innstillingar",
+    "Permissions" : "Løyve",
+    "Read" : "Lese",
     "Share" : "Del",
     "Unlimited" : "Ubegrensa"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"

@@ -2,6 +2,7 @@
     "Calendar" : "Kalendaro",
     "Folder" : "Dosierujo",
     "Members" : "Membroj",
+    "Back" : "Reen",
     "Next" : "Posten",
     "Delete" : "Forigi",
     "Add group" : "Aldoni grupon",
@@ -23,6 +24,7 @@
     "Admin" : "Administranto",
     "Settings" : "Agordoj",
     "Resources" : "Rimedoj",
+    "Permissions" : "Permesoj",
     "Read" : "Legi",
     "Write" : "Skribi",
     "Unlimited" : "Senlima"

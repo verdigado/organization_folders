@@ -4,6 +4,7 @@ OC.L10N.register(
     "Calendar" : "Kalendaro",
     "Folder" : "Dosierujo",
     "Members" : "Membroj",
+    "Back" : "Reen",
     "Next" : "Posten",
     "Delete" : "Forigi",
     "Add group" : "Aldoni grupon",
@@ -25,6 +26,7 @@ OC.L10N.register(
     "Admin" : "Administranto",
     "Settings" : "Agordoj",
     "Resources" : "Rimedoj",
+    "Permissions" : "Permesoj",
     "Read" : "Legi",
     "Write" : "Skribi",
     "Unlimited" : "Senlima"

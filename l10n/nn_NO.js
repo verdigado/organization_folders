@@ -26,6 +26,8 @@ OC.L10N.register(
     "Member" : "Medlem",
     "Admin" : "Administrer",
     "Settings" : "Innstillingar",
+    "Permissions" : "Løyve",
+    "Read" : "Lese",
     "Share" : "Del",
     "Unlimited" : "Ubegrensa"
 },

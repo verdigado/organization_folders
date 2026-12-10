@@ -1,6 +1,7 @@
 OC.L10N.register(
     "organization_folders",
     {
+    "Back" : "Nazad",
     "Next" : "Sledeće",
     "Delete" : "Obriši",
     "Select an account" : "Izaberite nalog",
@@ -16,6 +17,7 @@ OC.L10N.register(
     "Warning" : "Upozorenje",
     "Settings" : "Поставке",
     "Delete folder" : "Obriši fasciklu",
+    "Permissions" : "Dozvole",
     "Read" : "Čitaj",
     "Share" : "Deli"
 },
