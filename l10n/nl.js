@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Calendar" : "Agenda",
     "Folder" : "Map",
+    "Access Denied" : "Toegang geweigerd",
     "Members" : "Leden",
     "Back" : "Terug",
     "Next" : "Volgende",

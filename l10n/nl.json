@@ -1,6 +1,7 @@
 { "translations": {
     "Calendar" : "Agenda",
     "Folder" : "Map",
+    "Access Denied" : "Toegang geweigerd",
     "Members" : "Leden",
     "Back" : "Terug",
     "Next" : "Volgende",
