@@ -11,6 +11,7 @@ use OCP\IGroup;
 use OCP\IUserManager;
 use OCP\IUser;
 use OCP\IUserSession;
+use OCP\IL10N;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\MultipleObjectsReturnedException;
 use OCP\EventDispatcher\IEventDispatcher;
@@ -28,11 +29,18 @@ use OCA\OrganizationFolders\Model\Principal;
 use OCA\OrganizationFolders\Model\PrincipalFactory;
 use OCA\OrganizationFolders\Model\GroupPrincipal;
 use OCA\OrganizationFolders\Model\UserPrincipal;
+use OCA\OrganizationFolders\Model\OrganizationRolePrincipal;
 use OCA\OrganizationFolders\Events\BeforeResourceMemberCreatedEvent;
 use OCA\OrganizationFolders\Events\BeforeResourceMemberUpdatedEvent;
 use OCA\OrganizationFolders\Events\BeforeResourceMemberDeletedEvent;
 use OCA\OrganizationFolders\Model\PrincipalFilter;
+use OCA\OrganizationFolders\OrganizationProvider\OrganizationProviderManager;
+use OCA\OrganizationFolders\OrganizationProvider\OrganizationProvider;
 
+/**
+ * @psalm-import-type CombinedGraphRootNode from OrganizationProvider
+ * @psalm-import-type CombinedGraphNode from OrganizationProvider
+ */
 class ResourceMemberService extends AMemberService {
 	public function __construct(
 		protected readonly IGroupManager $groupManager,
@@ -43,6 +51,8 @@ class ResourceMemberService extends AMemberService {
 		protected readonly PrincipalFactory $principalFactory,
 		protected readonly IEventDispatcher $eventDispatcher,
 		protected readonly IUserSession $userSession,
+		protected readonly OrganizationProviderManager $oganizationProviderManager,
+		protected readonly IL10N $l10n,
     ) {
 	}
 
@@ -306,6 +316,7 @@ class ResourceMemberService extends AMemberService {
 	 * @return IGroup[]
 	 */
 	public function findGroupMemberOptions(int $resourceId, string $search = '', ?int $limit = null): array {
+		// TODO: wrap search results in principal objects too and compare only one type of object and return GroupPrincipals
 		$results = $this->groupManager->search($search, $limit);
 
 		$existingMembers = $this->findAll([
@@ -322,6 +333,7 @@ class ResourceMemberService extends AMemberService {
 	 * @return IUser[]
 	 */
 	public function findUserMemberOptions(int $resourceId, string $search = '', ?int $limit = null): array {
+		// TODO: wrap search results in principal objects too and compare only one type of object and return UserPrincipals
 		$results = $this->userManager->search($search, $limit);
 
 		$existingMembers = $this->findAll([
@@ -332,5 +344,113 @@ class ResourceMemberService extends AMemberService {
 		$existingPrincipals = array_map(fn($member): UserPrincipal => $member->getPrincipal(), $existingMembers);
 
 		return $this->userDiff($results, $existingPrincipals);
+	}
+
+	/**
+	 * @param int $resourceId
+	 * @param string $organizationProviderId
+	 * @param int $organizationId
+	 * 
+	 * @return array{0: list<OrganizationRolePrincipal>, 1: array<string, string>} [0] is a list of principals, show as disabled if key in [1] with value as human-readable reason why it is disabled
+	 */
+	public function findRoleMemberOptions(int $resourceId, string $organizationProviderId, int $organizationId): array {
+		$provider = $this->oganizationProviderManager->getOrganizationProvider($organizationProviderId);
+
+		$roles = $provider->getRolesOfOrganization($organizationId);
+
+		$rolePrincipals = $this->principalFactory->buildFromOrganizationRoles($roles);
+
+		/** @var array<string, string> l10n reason string by principal key if disabled */
+		$disabledOptions = [];
+
+		$this->disabledleExistingRoleMemberOptions($resourceId, $disabledOptions);
+
+		/** @var array<string, true> */
+		$hiddenOptions = [];
+
+		// TODO: allow other apps to filter the list further, for example to hide principals which would be prohibited from being added by the app cancelling the BeforeResourceMemberCreated event
+		// Suggested architecture: allow apps to register a ResourceMemberFilter, save those in a stack. Filter should be able decide wether to completely hide or just disable item with a message why
+
+		$filteredRolePrincipals = [];
+
+		foreach($rolePrincipals as $rolePrincipal) {
+			if(!($hiddenOptions[$rolePrincipal->getKey()] ?? false)) {
+				$filteredRolePrincipals[] = $rolePrincipal;
+			}
+		}
+
+		return [$filteredRolePrincipals, $disabledOptions];
+	}
+
+	/**
+	 * @param int $resourceId
+	 * @param string $organizationProviderId
+	 * 
+	 * @psalm-return array{0: array, 1: array<string, string>} [0] is a graph of principals, show as disabled if key in [1] with value as human-readable reason why it is disabled
+	 * 
+	 * @TODO add organizationId param and depth filter to get only a subgraph, but this is currently not needed by frontend
+	 */
+	public function findRoleMemberOptionsRecursive(int $resourceId, string $organizationProviderId): array {
+		$provider = $this->oganizationProviderManager->getOrganizationProvider($organizationProviderId);
+
+		$graph = $provider->getCombinedGraph();
+
+		/** @var array<string, string> l10n reason string by principal key if disabled */
+		$disabledOptions = [];
+
+		$this->disabledleExistingRoleMemberOptions($resourceId, $disabledOptions);
+
+		/** @var array<string, true> */
+		$hiddenOptions = [];
+
+		// TODO: allow other apps to filter the list further, for example to hide principals which would be prohibited from being added by the app cancelling the BeforeResourceMemberCreated event
+		// Suggested architecture: allow apps to register a ResourceMemberFilter, save those in a stack. Filter should be able decide wether to completely hide or just disable item with a message why
+
+		return [$this->convertAndFilterCombinedGraph($graph['organizations'], $hiddenOptions), $disabledOptions];
+	}
+
+	private function disabledleExistingRoleMemberOptions(int $resourceId, array &$disabledOptions) {
+		$existingMembers = $this->findAll([
+			"resourceId" => $resourceId,
+			"principal" => [new PrincipalFilter(PrincipalType::ORGANIZATION_ROLE)],
+		]);
+		
+		$alreadyAddedReason = $this->l10n->t('This organization role has already been added to the resource');
+
+		foreach($existingMembers as $existingMember) {
+			$existingPrincipal = $existingMember->getPrincipal();
+
+			$disabledOptions[$existingPrincipal->getKey()] = $alreadyAddedReason;
+		}
+	}
+
+	/** 
+	 * @psalm-param CombinedGraphNode[] $nodes
+	 * @param array<string, true> $hiddenOptions
+	 * 
+	 * @return array
+	 */
+	private function convertAndFilterCombinedGraph(array $nodes, array $hiddenOptions) {
+		$result = [];
+
+		foreach($nodes as $node) {
+			$rolePrincipals = [];
+
+			foreach($node['roles'] as $role) {
+				$rolePrincipal = $this->principalFactory->buildFromOrganizationRole($role);
+
+				if(!($hiddenOptions[$rolePrincipal->getKey()] ?? false)) {
+					$rolePrincipals[] = $rolePrincipal;
+				}
+			}
+
+			$result[] = [
+				"organization" => $node['organization'],
+				"rolePrincipals" => $rolePrincipals,
+				"subOrganizations" => $this->convertAndFilterCombinedGraph($node['subOrganizations'], $hiddenOptions),
+			];
+		}
+
+		return $result;
 	}
 }

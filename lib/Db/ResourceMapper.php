@@ -11,6 +11,9 @@ use OCP\IDBConnection;
 
 use OCA\OrganizationFolders\Errors\Api\InvalidResourceType;
 
+/**
+ * @template-extends QBMapper<Resource>
+ */
 class ResourceMapper extends QBMapper {
 	use TTransactional;
 
