@@ -20,18 +20,18 @@ class PrincipalAlreadyOrganizationFolderMember extends ApiError {
 
 		if($principal->getType() === PrincipalType::USER) {
 			parent::__construct(
-				...$this->t("The user \"%s\" (ID: %s) has already been added to organization folder \"%s\" (ID: %s)", $parameters));
+				...$this->t('The user "%1$s" (ID: %2$s) has already been added to organization folder "%3$s" (ID: %4$s)', $parameters));
 		} else if($principal->getType() === PrincipalType::GROUP) {
 			parent::__construct(
-				...$this->t("The group \"%s\" (ID: %s) has already been added to organization folder \"%s\" (ID: %s)", $parameters),
+				...$this->t('The group "%1$s" (ID: %2$s) has already been added to organization folder "%3$s" (ID: %4$s)', $parameters),
 			);
 		} else if($principal->getType() === PrincipalType::ORGANIZATION_MEMBER) {
 			parent::__construct(
-				...$this->t("The organization members of \"%s\" (ID: %s) have already been added to organization folder \"%s\" (ID: %s)", $parameters),
+				...$this->t('The organization members of "%1$s" (ID: %2$s) have already been added to organization folder "%3$s" (ID: %4$s)', $parameters),
 			);
 		} else if($principal->getType() === PrincipalType::ORGANIZATION_ROLE) {
 			parent::__construct(
-				...$this->t("The organization role \"%s\" (ID: %s) has already been added to organization folder \"%s\" (ID: %s)", $parameters),
+				...$this->t('The organization role "%1$s" (ID: %2$s) has already been added to organization folder "%3$s" (ID: %4$s)', $parameters),
 			);
 		}
 	}
