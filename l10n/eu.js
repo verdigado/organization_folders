@@ -36,6 +36,7 @@ OC.L10N.register(
     "Confirm" : "Berretsi",
     "Warning" : "Abisua",
     "Continue anyway" : "Jarraitu hala ere",
+    "Member" : "Kidea",
     "Manager" : "Zuzendaria",
     "Admin" : "Admin",
     "Settings" : "Ezarpenak",
