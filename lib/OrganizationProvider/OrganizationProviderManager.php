@@ -8,8 +8,8 @@ use OCP\EventDispatcher\IEventDispatcher;
 
 use OCA\OrganizationFolders\Errors\Api\OrganizationProviderNotFound;
 use OCA\OrganizationFolders\Events\RegisterOrganizationProviderEvent;
-use OCA\OrganizationFolders\Model\Organization;
-use OCA\OrganizationFolders\Model\OrganizationRole;
+use OCA\OrganizationFolders\Model\OrganizationInterface;
+use OCA\OrganizationFolders\Model\OrganizationRoleInterface;
 
 class OrganizationProviderManager {
 	/** @var OrganizationProvider[] */
@@ -57,7 +57,7 @@ class OrganizationProviderManager {
 
 	/**
 	 * @param string $groupId
-	 * @return Organization[]
+	 * @return list<OrganizationInterface>
 	 */
 	public function getOrganizationsByMembersGroupId(string $groupId): array {
 		$result = [];
@@ -73,7 +73,7 @@ class OrganizationProviderManager {
 
 	/**
 	 * @param string $groupId
-	 * @return OrganizationRole[]
+	 * @return list<OrganizationRoleInterface>
 	 */
 	public function getRolesByMembersGroupId(string $groupId): array {
 		$result = [];

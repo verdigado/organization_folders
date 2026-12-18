@@ -547,6 +547,16 @@ export default {
 		return axios.get(`/resources/${resourceId}/userMemberOptions`, { params: { search, limit } }).then((res) => res.data);
 	},
 
+	/**
+	 * Search for organization roles, that could be added to the resource as members
+	 *
+	 * @param {number|string} resourceId Resource id
+	 * @param {string} organizationProviderId
+	 */
+	findUserResourceMemberOptions(resourceId, organizationProviderId) {
+		return axios.get(`/resources/${resourceId}/roleMemberOptionsRecursive`, { params: { organizationProviderId } }).then((res) => res.data);
+	},
+
 	/* Resource Members */
 
 	/**

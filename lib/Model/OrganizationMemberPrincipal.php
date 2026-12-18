@@ -22,7 +22,7 @@ class OrganizationMemberPrincipal extends PrincipalBackedByGroup {
 		private readonly string $providerId,
 		private readonly int $organizationId,
 		private ?OrganizationProvider $provider = null,
-		private ?Organization $organization = null,
+		private ?OrganizationInterface $organization = null,
 	) {
 		parent::__construct($factory, $groupManager, $organizationProviderManager);
 
@@ -59,7 +59,7 @@ class OrganizationMemberPrincipal extends PrincipalBackedByGroup {
 		return $this->organizationId;
 	}
 
-	public function getOrganization(): ?Organization {
+	public function getOrganization(): ?OrganizationInterface {
 		return $this->organization;
 	}
 

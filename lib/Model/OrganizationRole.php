@@ -4,18 +4,16 @@ declare(strict_types=1);
 
 namespace OCA\OrganizationFolders\Model;
 
-use OCA\OrganizationFolders\Interface\TableSerializable;
-
 use OCP\IL10N;
 
-class OrganizationRole implements \JsonSerializable, TableSerializable {
+class OrganizationRole implements OrganizationRoleInterface {
 	public function __construct(
 		protected readonly string $providerId,
 		protected readonly string $id,
 		protected readonly int $organizationId,
 		protected readonly string $friendlyName,
 		protected readonly string $membersGroup,
-		protected readonly ?OrganizationRoleCategory $category = null,
+		protected readonly ?OrganizationRoleCategoryInterface $category = null,
 	) {
 	}
 
@@ -39,7 +37,7 @@ class OrganizationRole implements \JsonSerializable, TableSerializable {
 		return $this->membersGroup;
 	}
 
-	public function getCategory(): OrganizationRoleCategory {
+	public function getCategory(): OrganizationRoleCategoryInterface {
 		return $this->category;
 	}
 

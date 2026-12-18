@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\OrganizationFolders\Model;
 
-class OrganizationRoleCategory implements \JsonSerializable {
+class OrganizationRoleCategory implements OrganizationRoleCategoryInterface {
 	public function __construct(
 		private string $id,
 		private string $friendlyName,
