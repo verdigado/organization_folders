@@ -1,0 +1,26 @@
+{ "translations": {
+    "Calendar" : "कैलेंडर",
+    "Folder" : "फ़ोल्डर",
+    "Back" : "वापस",
+    "Next" : "आगे",
+    "Delete" : "Delete",
+    "Add" : "जोड़ें",
+    "Name" : "नाम",
+    "Cancel" : "Cancel",
+    "Create" : "बनाएँ",
+    "Folder name" : "फ़ोल्डर का नाम",
+    "Save" : "Save",
+    "Edit" : "संपादित करें",
+    "Move to {target}" : "{target} में ले जाएँ",
+    "Search" : "खोजें",
+    "Confirm" : "पुष्टि करें",
+    "Manager" : "प्रबंधक",
+    "Admin" : "व्यवस्थापक",
+    "Settings" : "सेटिंग्स",
+    "Organization" : "संगठन",
+    "Resources" : "संसाधन",
+    "Delete folder" : "फ़ोल्डर हटाएँ",
+    "Share" : "साझा करें",
+    "Unlimited" : "असीमित"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}
