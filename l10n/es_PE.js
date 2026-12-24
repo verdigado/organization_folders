@@ -3,6 +3,8 @@ OC.L10N.register(
     {
     "Calendar" : "Calendario",
     "Members" : "Miembros",
+    "Back" : "Atrás",
+    "Next" : "Siguiente",
     "Delete" : "Borrar",
     "Select an account" : "Seleccionar una cuenta",
     "Add group" : "Agregar grupo",

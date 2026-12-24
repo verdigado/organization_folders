@@ -1,6 +1,8 @@
 { "translations": {
     "Calendar" : "Calendr",
     "Folder" : "Plygell",
+    "Back" : "Nôl",
+    "Next" : "Nesaf",
     "Delete" : "Dileu",
     "Name" : "Enw",
     "Cancel" : "Cancel",
@@ -13,6 +15,8 @@
     "Member" : "Aelod",
     "Admin" : "Gweinyddwr",
     "Settings" : "Gosodiadau",
-    "Resources" : "Adnoddau"
+    "Resources" : "Adnoddau",
+    "Permissions" : "Caniatâd",
+    "Read" : "Darllen"
 },"pluralForm" :"nplurals=4; plural=(n==1) ? 0 : (n==2) ? 1 : (n != 8 && n != 11) ? 2 : 3;"
 }

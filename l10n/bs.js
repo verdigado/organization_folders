@@ -4,6 +4,7 @@ OC.L10N.register(
     "Calendar" : "Kalendar",
     "Folder" : "Fasikla",
     "Members" : "Članovi",
+    "Back" : "Nazad",
     "Next" : "Sljedeće",
     "Delete" : "Obriši",
     "Add" : "Dodaj",
@@ -19,6 +20,8 @@ OC.L10N.register(
     "Member" : "Član",
     "Admin" : "Administrator",
     "Settings" : "Podešavanje",
+    "Permissions" : "Dozvole",
+    "Read" : "Čitanje",
     "Share" : "Podijeli",
     "Unlimited" : "Neograničeno"
 },

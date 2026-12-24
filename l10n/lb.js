@@ -3,6 +3,8 @@ OC.L10N.register(
     {
     "Calendar" : "Kalenner",
     "Folder" : "Dossier",
+    "Back" : "Zréck",
+    "Next" : "Weider",
     "Delete" : "Läschen",
     "Add" : "Dobäisetzen",
     "Name" : "Numm",
@@ -20,6 +22,8 @@ OC.L10N.register(
     "Settings" : "Astellungen",
     "Organization" : "Organisatioun",
     "Resources" : "Ressourcen",
+    "Permissions" : "Rechter",
+    "Read" : "Liesen",
     "Unlimited" : "Onbegrenzt"
 },
 "nplurals=2; plural=(n != 1);");

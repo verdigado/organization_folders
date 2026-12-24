@@ -3,6 +3,8 @@ OC.L10N.register(
     {
     "Calendar" : "Calendr",
     "Folder" : "Plygell",
+    "Back" : "Nôl",
+    "Next" : "Nesaf",
     "Delete" : "Dileu",
     "Name" : "Enw",
     "Cancel" : "Cancel",
@@ -15,6 +17,8 @@ OC.L10N.register(
     "Member" : "Aelod",
     "Admin" : "Gweinyddwr",
     "Settings" : "Gosodiadau",
-    "Resources" : "Adnoddau"
+    "Resources" : "Adnoddau",
+    "Permissions" : "Caniatâd",
+    "Read" : "Darllen"
 },
 "nplurals=4; plural=(n==1) ? 0 : (n==2) ? 1 : (n != 8 && n != 11) ? 2 : 3;");

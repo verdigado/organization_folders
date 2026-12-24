@@ -5,6 +5,7 @@ OC.L10N.register(
     "Folder" : "Carpeta",
     "Members" : "Miembros",
     "Back" : "Regresar",
+    "Next" : "Siguiente",
     "Delete" : "Borrar",
     "Select an account" : "Seleccionar una cuenta",
     "Add account" : "Agregar cuenta",
