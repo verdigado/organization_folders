@@ -30,6 +30,7 @@ OC.L10N.register(
     "Resources" : "Các nguồn lực",
     "No search results" : "Không tìm thấy",
     "Delete folder" : "Xoá thư mục",
+    "Permissions" : "Quyền",
     "Read" : "Đọc",
     "Share" : "Chia sẻ",
     "Unlimited" : "Không giới hạn"

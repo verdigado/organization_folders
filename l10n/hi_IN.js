@@ -22,6 +22,8 @@ OC.L10N.register(
     "Organization" : "संगठन",
     "Resources" : "संसाधन",
     "Delete folder" : "फ़ोल्डर हटाएँ",
+    "Permissions" : "अनुमतियाँ",
+    "Read" : "पढ़ें",
     "Share" : "साझा करें",
     "Unlimited" : "असीमित"
 },

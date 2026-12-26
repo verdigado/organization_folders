@@ -4,9 +4,11 @@ OC.L10N.register(
     "Calendar" : "Calendario",
     "Folder" : "Dossier",
     "Members" : "Membros",
+    "Back" : "Retro",
     "Next" : "Proxime",
     "Delete" : "Deler",
     "Add group" : "Adder gruppo",
+    "Name" : "Nomine",
     "Cancel" : "Cancel",
     "Folder name" : "Nomine de dossier",
     "Save" : "Salveguardar",
@@ -16,6 +18,8 @@ OC.L10N.register(
     "Confirm" : "Confirmar",
     "Warning" : "Aviso",
     "Settings" : "Configurationes",
+    "Permissions" : "Permissiones",
+    "Read" : "Leger",
     "Unlimited" : "Ilimitate"
 },
 "nplurals=2; plural=(n != 1);");

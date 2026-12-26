@@ -1,8 +1,11 @@
 { "translations": {
     "Calendar" : "Kalender",
     "Folder" : "Vouer",
+    "Back" : "Terug",
+    "Next" : "Volgende",
     "Delete" : "Skrap",
     "Add" : "Voeg toe",
+    "Name" : "Naam",
     "Cancel" : "Cancel",
     "Save" : "Stoor",
     "Link copied" : "Skakel gekopieer",
@@ -12,6 +15,8 @@
     "Admin" : "Admin",
     "Settings" : "Instellings",
     "Resources" : "Hulpbronne",
+    "Permissions" : "Toestemmings",
+    "Read" : "Lees",
     "Unlimited" : "Onbeperkte"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

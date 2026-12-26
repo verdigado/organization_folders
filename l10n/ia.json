@@ -2,9 +2,11 @@
     "Calendar" : "Calendario",
     "Folder" : "Dossier",
     "Members" : "Membros",
+    "Back" : "Retro",
     "Next" : "Proxime",
     "Delete" : "Deler",
     "Add group" : "Adder gruppo",
+    "Name" : "Nomine",
     "Cancel" : "Cancel",
     "Folder name" : "Nomine de dossier",
     "Save" : "Salveguardar",
@@ -14,6 +16,8 @@
     "Confirm" : "Confirmar",
     "Warning" : "Aviso",
     "Settings" : "Configurationes",
+    "Permissions" : "Permissiones",
+    "Read" : "Leger",
     "Unlimited" : "Ilimitate"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

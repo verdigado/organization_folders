@@ -3,8 +3,11 @@ OC.L10N.register(
     {
     "Calendar" : "Kalender",
     "Folder" : "Vouer",
+    "Back" : "Terug",
+    "Next" : "Volgende",
     "Delete" : "Skrap",
     "Add" : "Voeg toe",
+    "Name" : "Naam",
     "Cancel" : "Cancel",
     "Save" : "Stoor",
     "Link copied" : "Skakel gekopieer",
@@ -14,6 +17,8 @@ OC.L10N.register(
     "Admin" : "Admin",
     "Settings" : "Instellings",
     "Resources" : "Hulpbronne",
+    "Permissions" : "Toestemmings",
+    "Read" : "Lees",
     "Unlimited" : "Onbeperkte"
 },
 "nplurals=2; plural=(n != 1);");

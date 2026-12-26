@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Calendar" : "ปฏิทิน",
     "Folder" : "โฟลเดอร์",
+    "Back" : "ย้อนกลับ",
     "Next" : "ถัดไป",
     "Delete" : "ลบ",
     "Add group" : "เพิ่มกลุ่ม",
@@ -22,6 +23,7 @@ OC.L10N.register(
     "Admin" : "ผู้ดูแลระบบ",
     "Settings" : "การตั้งค่า",
     "Resources" : "ทรัพยากร",
+    "Permissions" : "สิทธิ์",
     "Read" : "อ่าน",
     "Unlimited" : "ไม่จำกัด"
 },

@@ -23,6 +23,8 @@ OC.L10N.register(
     "Organization" : "Organisasi",
     "Resources" : "Sumber",
     "Delete folder" : "Padam folder",
+    "Permissions" : "Kebenaran",
+    "Read" : "Baca",
     "Share" : "Kongsi",
     "Unlimited" : "Tanpa had"
 },

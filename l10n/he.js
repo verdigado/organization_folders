@@ -5,6 +5,7 @@ OC.L10N.register(
     "Folder" : "תיקייה",
     "Members" : "חברים",
     "Back" : "אחורה",
+    "Next" : "הבא",
     "Delete" : "מחיקה",
     "Select an account" : "בחירת חשבון",
     "Add account" : "הוספת חשבון",
