@@ -23,6 +23,7 @@ use OCA\OrganizationFolders\Errors\Api\OrganizationFolderNotFound;
 use OCA\OrganizationFolders\Errors\Api\ResourceNotFound;
 use OCA\OrganizationFolders\Model\ApiResponse\ResourceResponseFactory;
 use OCA\OrganizationFolders\ApiPermissionsVoter\Builtin\Criterion\ResourceInheritedManagerCriterionWrapper;
+use OCA\OrganizationFolders\Model\OrganizationRolePrincipal;
 
 class ResourceController extends BaseController {
 	use Errors;
@@ -291,6 +292,77 @@ class ResourceController extends BaseController {
 				'subname' => $user->getEMailAddress(),
 			], $options);
 		});
+	}
+
+	/**
+	 * @param int $resourceId
+	 * @param string $organizationProviderId
+	 * @param int $organizationId
+	 */
+	#[NoAdminRequired]
+	public function findRoleMemberOptions(int $resourceId, string $organizationProviderId, int $organizationId): JSONResponse {
+		return $this->handleErrors(function () use ($resourceId, $organizationProviderId, $organizationId) {
+			$resource = $this->service->find($resourceId);
+
+			$this->denyAccessUnlessGranted($resource, "UPDATE_MEMBERS");
+
+			[$options, $disabledOptions] = $this->memberService->findRoleMemberOptions($resourceId, $organizationProviderId, $organizationId);
+
+			$result = [];
+
+			foreach($options as $option) {
+				$result[] = $this->buildOrganizationRolePrincipalOptionResponse($option, $disabledOptions[$option->getKey()] ?? null);
+			}
+
+			return $result;
+		});
+	}
+
+	public function findRoleMemberOptionsRecursive(int $resourceId, string $organizationProviderId): JSONResponse {
+		return $this->handleErrors(function () use ($resourceId, $organizationProviderId) {
+			$resource = $this->service->find($resourceId);
+
+			$this->denyAccessUnlessGranted($resource, "UPDATE_MEMBERS");
+
+			[$graph, $disabledOptions] = $this->memberService->findRoleMemberOptionsRecursive($resourceId, $organizationProviderId);
+
+			return $this->buildOrganizationRolePrincipalOptionGraphResponse($graph, $disabledOptions);
+		});
+	}
+
+	/**
+	 * return objects without wasting time on looking up fullHierarchyNames, TODO: move this into ApiResponse system
+	 */
+	private function buildOrganizationRolePrincipalOptionResponse(OrganizationRolePrincipal $principal, ?string $disabled): array {
+		$result = [
+			'type' => $principal->getType(),
+			'id' => $principal->getId(),
+			'valid' => $principal->isValid(),
+			'friendlyName' => $principal->getFriendlyName(),
+			'disabled' => $disabled !== null,
+			'disabledReason' => $disabled,
+		];
+
+		return $result;
+	}
+
+	private function buildOrganizationRolePrincipalOptionGraphResponse(array $nodes, array $disabledOptions) {
+		$result = [];
+
+		foreach($nodes as $node) {
+			$rolePrincipalsResponse = [];
+
+			foreach($node['rolePrincipals'] as $rolePrincipal) {
+				$rolePrincipalsResponse[] = $this->buildOrganizationRolePrincipalOptionResponse($rolePrincipal, $disabledOptions[$rolePrincipal->getKey()] ?? null);
+			}
+			$result[] = [
+				"organization" => $node['organization'],
+				"rolePrincipals" => $rolePrincipalsResponse,
+				"subOrganizations" => $this->buildOrganizationRolePrincipalOptionGraphResponse($node['subOrganizations'], $disabledOptions),
+			];
+		}
+
+		return $result;
 	}
 
 	#[NoAdminRequired]

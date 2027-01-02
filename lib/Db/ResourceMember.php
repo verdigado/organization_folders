@@ -31,6 +31,10 @@ class ResourceMember extends Entity implements JsonSerializable, TableSerializab
 		$this->addType('lastUpdatedTimestamp', Types::INTEGER);
 	}
 
+	public function getPrincipal(): Principal {
+		return $this->principal;
+	}
+
 	public function setPrincipal(Principal $principal) {
 		if(!isset($this->principal) || $this->principal->getType() !== $principal->getType()) {
 			$this->markFieldUpdated("principalType");

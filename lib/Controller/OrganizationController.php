@@ -38,6 +38,9 @@ class OrganizationController extends BaseController {
 		});
 	}
 
+	/**
+	 * @deprecated for non-admins. This information should only available to managers in the context of a specific organizationFolder/Resource
+	 */
 	#[NoAdminRequired]
 	public function getOrganization(string $organizationProviderId, int $organizationId): JSONResponse {
 		return $this->handleErrors(function () use ($organizationProviderId, $organizationId) {
@@ -47,6 +50,9 @@ class OrganizationController extends BaseController {
 		});
 	}
 
+	/**
+	 * @deprecated for non-admins. This information should only available to managers in the context of a specific organizationFolder/Resource
+	 */
 	#[NoAdminRequired]
 	public function getTopLevelOrganizations(string $organizationProviderId): JSONResponse {
 		return $this->handleErrors(function () use ($organizationProviderId) {
@@ -56,6 +62,9 @@ class OrganizationController extends BaseController {
 		});
 	}
 
+	/**
+	 * @deprecated for non-admins. This information should only available to managers in the context of a specific organizationFolder/Resource
+	 */
 	#[NoAdminRequired]
 	public function getSubOrganizations(string $organizationProviderId, int $parentOrganizationId): JSONResponse {
 		return $this->handleErrors(function () use ($organizationProviderId, $parentOrganizationId) {
@@ -65,6 +74,9 @@ class OrganizationController extends BaseController {
 		});
 	}
 
+	/**
+	 * @deprecated for non-admins. This information should only available to managers in the context of a specific organizationFolder/Resource
+	 */
 	#[NoAdminRequired]
 	public function getRoles(string $organizationProviderId, int $organizationId): JSONResponse {
 		return $this->handleErrors(function () use ($organizationProviderId, $organizationId) {

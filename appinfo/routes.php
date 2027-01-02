@@ -32,6 +32,8 @@ return [
 		['name' => 'resource#findUserPermissionsReportOptions', 'url' => '/resources/{resourceId}/userPermissionsReportOptions', 'verb' => 'GET'],
 		['name' => 'resource#findGroupMemberOptions', 'url' => '/resources/{resourceId}/groupMemberOptions', 'verb' => 'GET'],
 		['name' => 'resource#findUserMemberOptions', 'url' => '/resources/{resourceId}/userMemberOptions', 'verb' => 'GET'],
+		['name' => 'resource#findRoleMemberOptions', 'url' => '/resources/{resourceId}/roleMemberOptions', 'verb' => 'GET'],
+		['name' => 'resource#findRoleMemberOptionsRecursive', 'url' => '/resources/{resourceId}/roleMemberOptionsRecursive', 'verb' => 'GET'],
 
 		/* Resource Members */
 		['name' => 'resource_member#index', 'url' => '/resources/{resourceId}/members', 'verb' => 'GET'],

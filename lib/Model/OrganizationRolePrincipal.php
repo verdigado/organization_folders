@@ -18,7 +18,7 @@ class OrganizationRolePrincipal extends PrincipalBackedByGroup {
 		OrganizationProviderManager $organizationProviderManager,
 		private readonly string $providerId,
 		private readonly string $roleId,
-		private ?OrganizationRole $role = null,
+		private ?OrganizationRoleInterface $role = null,
 	) {
 		parent::__construct($factory, $groupManager, $organizationProviderManager);
 
@@ -54,7 +54,7 @@ class OrganizationRolePrincipal extends PrincipalBackedByGroup {
 		return $this->roleId;
 	}
 
-	public function getRole(): ?OrganizationRole {
+	public function getRole(): ?OrganizationRoleInterface {
 		return $this->role;
 	}
 

@@ -6,9 +6,7 @@ namespace OCA\OrganizationFolders\Model;
 
 use OCP\IL10N;
 
-use OCA\OrganizationFolders\Interface\TableSerializable;
-
-class Organization implements \JsonSerializable, TableSerializable {
+class Organization implements OrganizationInterface {
 	public function __construct(
 		protected readonly string $providerId,
 		protected readonly int $id,
